@@ -138,7 +138,3 @@ type SupersetClusterList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []SupersetCluster `json:"items"`
 }
-
-func init() {
-	SchemeBuilder.Register(&SupersetCluster{}, &SupersetClusterList{})
-}
