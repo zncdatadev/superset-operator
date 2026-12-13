@@ -58,22 +58,15 @@ Manages Apache Superset deployments on Kubernetes. Handles creation, configurati
 - `k8s.io/api v0.35.0`
 - Go 1.25+
 
+<!-- MANUAL: Any manually added notes below this line are preserved on regeneration -->
+
 ### AI Worktree Development Mode
 
-**IMPORTANT**: When making code changes, work in a worktree under `.worktree/`, NOT in the main working directory.
+Use a separate Git worktree and a descriptive branch for each task. Reuse a worktree
+provisioned by your development tool. For a manual checkout, run
+`git worktree add -b <branch> .worktree/<task> <base-ref>` from the repository root.
 
-#### Workflow
-1. Create worktree: `git worktree add .worktree/<branch-name> -b <branch-name>`
-2. Work in `.worktree/<branch-name>/` directory
-3. Test: `cd .worktree/<branch-name> && make lint && make test`
-4. Commit changes in the worktree
-5. Push and create PR from the worktree branch
-6. Cleanup: `git worktree remove .worktree/<branch-name>`
-
-#### Rules
-- NEVER modify files directly in the main working directory
-- Each task gets its own worktree with a descriptive branch name
-- Run `make generate` if API structs are modified
-- Run `make lint && make test` before committing
-
-<!-- MANUAL: Any manually added notes below this line are preserved on regeneration -->
+Work and commit in that checkout. If API types change, run `make generate` and
+`make manifests`. Run `make lint` and `make test` before submitting code changes.
+After the work is saved, remove a clean manual checkout with
+`git worktree remove .worktree/<task>`. Let the tool manage its own checkouts.
