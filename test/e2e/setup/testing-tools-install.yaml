@@ -19,7 +19,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: testing-tools
-          image: quay.io/zncdatadev/testing-tools:0.1.0-kubedoop0.0.0-dev
+          image: (join('', ['quay.io/zncdatadev/testing-tools:0.1.0-kubedoop', ($values.kubedoop_version)]))
           command: ["sleep", "infinity"]
           securityContext:
             runAsUser: 0
